@@ -139,6 +139,15 @@ public class PlayerController : MonoBehaviour
     {
         grounded = groundCheck != null &&
             Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer) != null;
+        if (grounded == true)
+        {
+            GameManager.Instance.communicatedGrounded = true;
+            Debug.Log("communicatedGrounded = " + GameManager.Instance.communicatedGrounded);
+        } else
+        {
+            GameManager.Instance.communicatedGrounded = false;
+            Debug.Log("communicatedGrounded = " + GameManager.Instance.communicatedGrounded);
+        }
     }
 
     private void HandleAcceleration()
